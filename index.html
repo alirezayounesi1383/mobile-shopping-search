@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="./fontawesome-free-7.2.0-web/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header
+      class="rounded-4 col-12 px-2 px-lg-5 border head d-flex align-items-center justify-content-between p-1 mt-2"
+    >
+      <img
+        src="./assets/images/mobix_logo_transparent.png"
+        alt="logo"
+        class="col-1 object-fit-contain mx-2"
+      />
+      <div
+        class="brands d-flex align-items-center justify-content-center col-9 col-md-5"
+      >
+        <div
+          class="brand samsung d-flex align-items-center justify-content-center gap-3"
+        >
+          <img
+            src="./assets/images/samsung-logo.png"
+            alt="samsunglogo"
+            class="col-4"
+          />
+          <p>Samsung</p>
+        </div>
+        <div
+          class="brand apple d-flex align-items-center justify-content-center gap-3"
+        >
+          <img
+            src="./assets/images/apple-logo.png"
+            alt="apllelogo"
+            class="col-2"
+          />
+          <p>Apple</p>
+        </div>
+        <div
+          class="brand xiaomi d-flex align-items-center justify-content-center gap-3"
+        >
+          <img
+            src="./assets/images/xiaomi-logo.png"
+            alt="xiaomilogo"
+            class="col-2"
+          />
+          <p>Xiaomi</p>
+        </div>
+      </div>
+    </header>
+    <main class="pt-5 position-relative">
+      <div
+        class="box col-12 d-flex align-items-center justify-content-center flex-lg-row flex-column"
+      >
+        <div class="wel col-lg-6 col-12 px-5 my-3">
+          <h1
+            class="weltxt d-flex align-items-start flex-column justify-content-center"
+          >
+            Find Your Next <span>Smartphone</span>
+          </h1>
+          <p class="sub">
+            explore smart phone specification , compare models , and discover
+            the details that matters
+          </p>
+        </div>
+        <div class="back col-12 col-lg-6">
+          <img
+            src="./assets/images/hero-section.png"
+            alt="phones"
+            class="w-100"
+          />
+        </div>
+        <div
+          class="search col-lg-10 col-11 p-2 rounded-5 bg-light mx-auto d-flex align-items-center justify-content-center"
+        >
+          <span class="fa fa-search w-auto mx-3"></span>
+          <input
+            type="text"
+            name="search"
+            id="search"
+            class="col"
+            placeholder="search by model , brand , year"
+          />
+          <button
+            class="btn btn-primary rounded-5 col-2 col-lg-1 text-center p-0"
+            id="searchbtn"
+          >
+            search
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="category d-flex align-items-center justify-content-center gap-3 px-5 col-11 mx-auto flex-lg-row flex-column"
+      >
+        <div
+          class="samsungs d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+        >
+          <div
+            class="marks col-5 d-flex align-items-start justify-content-center flex-column"
+          >
+            <img src="./assets/images/samsung-logo-txt.png" alt="mark" />
+            <p>Samsung</p>
+          </div>
+          <div class="pic col-5 text-center">
+            <img src="./assets/images/s27.png" alt="samsung" />
+          </div>
+        </div>
+        <div
+          class="apples d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+        >
+          <div
+            class="marks col-5 d-flex align-items-start justify-content-center flex-column"
+          >
+            <img src="./assets/images/apple-logo.png" alt="mark" />
+            <p>Apple</p>
+          </div>
+          <div class="pic col-5 text-center">
+            <img src="./assets/images/iphone18.png" alt="apple" />
+          </div>
+        </div>
+        <div
+          class="xiaomis d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+        >
+          <div
+            class="marks col-5 d-flex align-items-start justify-content-center flex-column"
+          >
+            <img src="./assets/images/xiaomi-logo.png" alt="mark" />
+            <p>Xiaomi</p>
+          </div>
+          <div class="pic col-5 text-center">
+            <img src="./assets/images/x18.png" alt="xiaomi" />
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="mb-4">
+      <div class="filler"></div>
+      <div class="txt mx-5 px-2 my-4 fs-4 fw-medium">Smartphones</div>
+      <div
+        class="results col-11 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"
+      >
+        <!-- fnded items -->
+        <div
+          class="founded col-12 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"
+        ></div>
+        <!-- not found -->
+        <div
+          class="notfound glass col-11 mx-auto align-items-center justify-content-center flex-column gap-5 mt-3"
+        >
+          <span class="not fas fa-search"></span>
+          <h2 class="m-0 fs-2">no results found</h2>
+          <p class="fs-4">please try again with a different product</p>
+        </div>
+        <!-- loading -->
+        <div
+          class="load glass col-10 mx-auto align-items-center justify-content-center flex-column gap-3"
+        >
+          <span class="fa-spin-pulse fa-solid fa-spinner col-7 loading"></span>
+          <p class="fs-5">Loading phones...</p>
+        </div>
+      </div>
+    </footer>
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
