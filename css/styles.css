@@ -259,3 +259,171 @@ p {
 .notfound {
   display: none;
 }
+.pannel {
+  position: absolute;
+  top: 100%;
+  left: -100%;
+
+ transform: scale(1);
+  z-index: 2;
+  height: fit-content;
+  transition: all linear 0.5s;
+  * {
+    color: black;
+  }
+}
+.pannel:hover {
+  background-color: rgba(239, 239, 239, 0.799);
+  backdrop-filter: blur(8px);
+}
+.price label:has(input:focus) {
+  color: var(--primary-color);
+}
+.price input {
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--apple-primary);
+  outline: none;
+}
+label:has(input:checked) {
+  color: var(--primary-color) !important;
+}
+.pannel input[type="checkbox"] {
+  -webkit-appearance: none;
+  width: 12.8px;
+  height: 12.8px;
+  background-color: white;
+  border: 0.8px solid #ccc;
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+/* Chrome, Edge, Safari */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+/* Checkbox Base */
+.filter input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(148, 163, 184, 0.5);
+  border-radius: 6px;
+
+  position: relative;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover */
+.filter input[type="checkbox"]:hover {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.15);
+}
+
+/* Checked */
+.filter input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
+}
+
+/* Custom Check */
+.filter input[type="checkbox"]::after {
+  content: "";
+
+  position: absolute;
+  top: 45%;
+  left: 50%;
+
+  width: 5px;
+  height: 10px;
+
+  border: solid white;
+  border-width: 0 2px 2px 0;
+
+  transform: translate(-50%, -50%) rotate(-45deg) scale(0);
+  opacity: 0;
+
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease;
+}
+
+/* Check Animation */
+.filter input[type="checkbox"]:checked::after {
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  opacity: 1;
+}
+
+/* Label Text */
+.filter label:has(input[type="checkbox"]:checked) {
+  color: var(--primary);
+  transition: color 0.3s ease;
+}
+
+/* Click Effect */
+.filter input[type="checkbox"]:active {
+  transform: scale(0.88);
+}
+/* options slide */
+.filter-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+
+  color: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-title i {
+  transition: transform 0.3s ease;
+}
+
+/* وقتی بخش باز است */
+.filter-title[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 0;
+}
+.none {
+  display: none !important;
+ transform: scale(0);
+  height: 0 !important;
+  transition: all linear 0.5s;
+}

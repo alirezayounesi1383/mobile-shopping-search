@@ -144,69 +144,163 @@
         </div>
       </div>
     </main>
-    <footer class="mb-4">
+    <footer class="mb-2">
       <div class="filler"></div>
       <div
         class="col-11 mx-auto d-flex align-items-center justify-content-between mb-5 mt-3 glass shadow-none rounded-5"
       >
         <div class="txt fw-medium px-2">Smartphones</div>
-        <!-- <div
-          class="filter d-flex align-items-center gap-1 btn btn-outline-primary rounded-4"
-        >
-          <span class="fas fa-filter"></span>
-          <span class="fw-bold fs-5">FILTER</span>
-          <div class="pannel">
-            <div class="price">
-              <label for="min">
-                min
-                <input type="number" name="min" id="min" />
+        <div class="filter d-flex align-items-center gap-1 position-relative">
+          <div
+            class="click d-flex align-items-center gap-1 rounded-4 btn btn-outline-primary"
+          >
+            <span class="fas fa-filter"></span>
+            <span class="fw-bold">FILTER</span>
+          </div>
+
+          <div
+            class="pannel none glass d-flex align-items-start justify-content-center flex-column gap-3 my-2"
+          >
+            <div
+              class="price d-flex align-items-start justify-content-center flex-column gap-2"
+            >
+              <label
+                for="min"
+                class="d-flex align-items-start justify-content-center gap-2 flex-column fw-bold"
+              >
+                min price
+                <input
+                  type="number"
+                  name="min"
+                  id="min"
+                  min="0"
+                  placeholder="000"
+                />
               </label>
-              <label for="max">
-                max
-                <input type="number" name="max" id="max" />
+              <label
+                for="max"
+                class="d-flex align-items-start justify-content-center gap-2 flex-column fw-bold"
+              >
+                max price
+                <input
+                  type="number"
+                  name="max"
+                  id="max"
+                  min="200"
+                  placeholder="1500"
+                />
               </label>
             </div>
-            <div class="company">
-              <p>brand</p>
-              <label for="samsung"
-                >samsung <input type="checkbox" name="samsung" id="samco"
-              /></label>
-              <label for="apple"
-                >apple <input type="checkbox" name="apple" id="appco"
-              /></label>
-              <label for="xiaomi"
-                >xiaomi <input type="checkbox" name="xiaomi" id="xiaco"
-              /></label>
-              <div class="ram">
-                <p>RAM</p>
-                <label for="four"
-                  >4 GB <input type="checkbox" name="four" id="four" /> </label
-                ><label for="six"
-                  >6 GB <input type="checkbox" name="six" id="six" /></label
-                ><label for="eight"
-                  >8 GB
-                  <input type="checkbox" name="eight" id="eight" /> </label
-                ><label for="twelve"
-                  >12 GB
-                  <input type="checkbox" name="twelve" id="twelve" /></label
-                ><label for="sixteen"
-                  >16 GB <input type="checkbox" name="sixteen" id="sixteen" />
-                </label>
-                ><label for="twentyfour"
-                  >24 GB
-                  <input type="checkbox" name="twentyfour" id="twentyfour" />
-                </label>
+            <div class="company filter-section">
+              <button
+                class="filter-title"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#comOptions"
+                aria-expanded="false"
+                aria-controls="comOptions"
+              >
+                <p class="fw-bold">brand</p>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="collapse" id="comOptions">
+                <div class="filter-options">
+                  <label for="samco" class="d-flex align-items-center gap-1"
+                    >samsung <input type="checkbox" name="samco" id="samco"
+                  /></label>
+                  <label for="appco" class="d-flex align-items-center gap-1"
+                    >apple <input type="checkbox" name="appco" id="appco"
+                  /></label>
+                  <label for="xiaco" class="d-flex align-items-center gap-1"
+                    >xiaomi <input type="checkbox" name="xiaco" id="xiaco"
+                  /></label>
+                </div>
               </div>
-              <div class="storage">
-                <label for="sixtyfour">64 GB<input type="checkbox" name="sixtyfour" id="sixtyfour"/></label
-                ><label for="onetwoeight">128 GB<input type="checkbox" name="onetwoeight" id="onetwoeight"/></label
-                ><label for="twofivesix"> 256 GB<input type="checkbox" name="twofivesix" id="twofivesix"/></label
-                ><label for=""><input type="checkbox" name="" id=""/></label
-                ><label for=""><input type="checkbox" name="" id=""/></label>
+            </div>
+            <div class="ram filter-section">
+              <button
+                class="filter-title"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#ramOptions"
+                aria-expanded="false"
+                aria-controls="ramOptions"
+              >
+                <p class="fw-bold">RAM</p>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="collapse" id="ramOptions">
+                <div class="filter-options">
+                  <label for="four"
+                    >4 GB
+                    <input type="checkbox" name="four" id="four" /> </label
+                  ><label for="six"
+                    >6 GB <input type="checkbox" name="six" id="six" /></label
+                  ><label for="eight"
+                    >8 GB
+                    <input type="checkbox" name="eight" id="eight" /> </label
+                  ><label for="twelve"
+                    >12 GB
+                    <input type="checkbox" name="twelve" id="twelve" /></label
+                  ><label for="sixteen"
+                    >16 GB <input type="checkbox" name="sixteen" id="sixteen" />
+                  </label>
+                  <label for="twentyfour"
+                    >24 GB
+                    <input type="checkbox" name="twentyfour" id="twentyfour" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="storage filter-section">
+              <button
+                class="filter-title"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#storOptions"
+                aria-expanded="false"
+                aria-controls="storOptions"
+              >
+                <p class="fw-bold">storage</p>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="collapse" id="storOptions">
+                <div class="filter-options">
+                  <label for="sixtyfour" class="d-flex align-items-center gap-1"
+                    >64 GB<input
+                      type="checkbox"
+                      name="sixtyfour"
+                      id="sixtyfour" /></label
+                  ><label
+                    for="onetwoeight"
+                    class="d-flex align-items-center gap-1"
+                    >128 GB<input
+                      type="checkbox"
+                      name="onetwoeight"
+                      id="onetwoeight" /></label
+                  ><label
+                    for="twofivesix"
+                    class="d-flex align-items-center gap-1"
+                  >
+                    256 GB<input
+                      type="checkbox"
+                      name="twofivesix"
+                      id="twofivesix" /></label
+                  ><label
+                    for="fiveonetwo"
+                    class="d-flex align-items-center gap-1"
+                    >512 GB<input
+                      type="checkbox"
+                      name="fiveonetwo"
+                      id="fiveonetwo" /></label
+                  ><label for="one" class="d-flex align-items-center gap-1">
+                    1 T<input type="checkbox" name="one" id="one"
+                  /></label>
+                </div>
               </div>
             </div>
           </div>
-        </div> -->
+        </div>
       </div>
       <div
         class="results col-11 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"

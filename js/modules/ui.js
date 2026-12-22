@@ -9,6 +9,20 @@ function resize() {
 
   observer.observe(elem1);
 }
+function showPannel() {
+  let filterBtn = document.querySelector("div.click");
+  let pannel = document.querySelector(".pannel");
+  filterBtn.addEventListener("click", function () {
+    pannel.classList.toggle("none");
+  });
+  document.addEventListener("click", (event) => {
+    if (!pannel.contains(event.target) && !filterBtn.contains(event.target)) {
+      if (!pannel.classList.contains("none")) {
+        pannel.classList.add("none");
+      }
+    }
+  });
+}
 let btn = document.querySelector("#searchbtn");
 function loading() {
   let load = document.querySelector(".load");
@@ -65,4 +79,4 @@ function enter() {
     }
   });
 }
-export { resize, loading, enter };
+export { resize, loading, enter, showPannel };
