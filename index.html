@@ -102,6 +102,7 @@
       >
         <div
           class="samsungs d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+          id="samsung"
         >
           <div
             class="marks col-5 d-flex align-items-start justify-content-center flex-column"
@@ -115,6 +116,7 @@
         </div>
         <div
           class="apples d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+          id="apple"
         >
           <div
             class="marks col-5 d-flex align-items-start justify-content-center flex-column"
@@ -128,6 +130,7 @@
         </div>
         <div
           class="xiaomis d-flex align-items-center justify-content-between px-3 rounded-4 col-lg-4 col-12"
+          id="xiaomi"
         >
           <div
             class="marks col-5 d-flex align-items-start justify-content-center flex-column"
@@ -143,7 +146,68 @@
     </main>
     <footer class="mb-4">
       <div class="filler"></div>
-      <div class="txt mx-5 px-2 my-4 fs-4 fw-medium">Smartphones</div>
+      <div
+        class="col-11 mx-auto d-flex align-items-center justify-content-between mb-5 mt-3 glass shadow-none rounded-5"
+      >
+        <div class="txt fw-medium px-2">Smartphones</div>
+        <!-- <div
+          class="filter d-flex align-items-center gap-1 btn btn-outline-primary rounded-4"
+        >
+          <span class="fas fa-filter"></span>
+          <span class="fw-bold fs-5">FILTER</span>
+          <div class="pannel">
+            <div class="price">
+              <label for="min">
+                min
+                <input type="number" name="min" id="min" />
+              </label>
+              <label for="max">
+                max
+                <input type="number" name="max" id="max" />
+              </label>
+            </div>
+            <div class="company">
+              <p>brand</p>
+              <label for="samsung"
+                >samsung <input type="checkbox" name="samsung" id="samco"
+              /></label>
+              <label for="apple"
+                >apple <input type="checkbox" name="apple" id="appco"
+              /></label>
+              <label for="xiaomi"
+                >xiaomi <input type="checkbox" name="xiaomi" id="xiaco"
+              /></label>
+              <div class="ram">
+                <p>RAM</p>
+                <label for="four"
+                  >4 GB <input type="checkbox" name="four" id="four" /> </label
+                ><label for="six"
+                  >6 GB <input type="checkbox" name="six" id="six" /></label
+                ><label for="eight"
+                  >8 GB
+                  <input type="checkbox" name="eight" id="eight" /> </label
+                ><label for="twelve"
+                  >12 GB
+                  <input type="checkbox" name="twelve" id="twelve" /></label
+                ><label for="sixteen"
+                  >16 GB <input type="checkbox" name="sixteen" id="sixteen" />
+                </label>
+                ><label for="twentyfour"
+                  >24 GB
+                  <input type="checkbox" name="twentyfour" id="twentyfour" />
+                </label>
+              </div>
+              <div class="storage">
+                <label for="sixtyfour">64 GB<input type="checkbox" name="sixtyfour" id="sixtyfour"/></label
+                ><label for="onetwoeight">128 GB<input type="checkbox" name="onetwoeight" id="onetwoeight"/></label
+                ><label for="twofivesix"> 256 GB<input type="checkbox" name="twofivesix" id="twofivesix"/></label
+                ><label for=""><input type="checkbox" name="" id=""/></label
+                ><label for=""><input type="checkbox" name="" id=""/></label>
+              </div>
+            </div>
+          </div>
+        </div> -->
+      </div>
       <div
         class="results col-11 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"
       >
@@ -168,6 +232,7 @@
         </div>
       </div>
     </footer>
+
     <script src="./bootstrap/bootstrap.bundle.min.js"></script>
     <script type="module" src="./js/main.js"></script>
   </body>

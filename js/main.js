@@ -1,3 +1,6 @@
-import { resize, loading } from "./modules/ui.js";
+import { selectCategory } from "./modules/category.js";
+import { resize, loading, enter } from "./modules/ui.js";
 resize();
 loading();
+selectCategory();
+enter();

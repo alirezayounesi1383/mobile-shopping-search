@@ -9,15 +9,14 @@ function resize() {
 
   observer.observe(elem1);
 }
-
+let btn = document.querySelector("#searchbtn");
 function loading() {
-  let btn = document.querySelector("#searchbtn");
   let load = document.querySelector(".load");
-
-  btn.addEventListener("click", async function () {
+  let notFound = document.querySelector(".notfound");
+  btn.addEventListener("click", async function x() {
     load.style.display = "flex";
     btn.disabled = true;
-
+    notFound.style.display = "none";
     try {
       await new Promise(function (resolve) {
         setTimeout(resolve, 3000);
@@ -25,17 +24,45 @@ function loading() {
 
       let phones = await getPhones();
 
-      readData(phones);
+      searchData(phones);
     } catch (error) {
       alert(error);
       console.error(error);
     } finally {
       load.style.display = "none";
       btn.disabled = false;
-      console.log("Inline:", load.style.display);
-      console.log("Computed:", window.getComputedStyle(load).display);
     }
   });
 }
+function searchData(data) {
+  let input = document.querySelector("input").value.toLowerCase().trim();
+  let notFound = document.querySelector(".notfound");
+  let send = [];
+  if (input !== "") {
+    data.forEach(function (elem) {
+      if (
+        elem.brand.toLowerCase().trim().includes(input) ||
+        elem.model.toLowerCase().trim().includes(input)
+      ) {
+        send.push(elem);
+      }
+    });
+    if (send.length > 0) {
+      readData(send);
+    } else {
+      notFound.style.display = "flex";
+    }
+  } else {
+    alert("enter a value");
+  }
+}
 
-export { resize, loading };
+function enter() {
+  let search = document.querySelector("input");
+  search.addEventListener("keydown", (e) => {
+    if (e.key == "Enter") {
+      btn.click();
+    }
+  });
+}
+export { resize, loading, enter };

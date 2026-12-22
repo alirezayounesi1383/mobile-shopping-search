@@ -56,7 +56,7 @@ function readData(phones) {
         </div>
     `;
   });
-  box.innerHTML += cards;
+  box.innerHTML = cards;
 }
 
 export { readData };
