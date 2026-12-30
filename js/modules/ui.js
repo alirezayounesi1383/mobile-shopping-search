@@ -1,5 +1,6 @@
 import { getPhones } from "./api.js";
-import { readData } from "./render.js";
+import { filter } from "./filters.js";
+let phones;
 function resize() {
   let elem1 = document.querySelector(".category");
   let elem2 = document.querySelector(".filler");
@@ -23,6 +24,20 @@ function showPannel() {
     }
   });
 }
+function showsort() {
+  let sortBtn = document.querySelector("div.sortclick");
+  let sortopts = document.querySelector("div.sort");
+  sortBtn.addEventListener("click", function () {
+    sortopts.classList.toggle("none");
+  });
+  document.addEventListener("click", (event) => {
+    if (!sortopts.contains(event.target) && !sortBtn.contains(event.target)) {
+      if (!sortopts.classList.contains("none")) {
+        sortopts.classList.add("none");
+      }
+    }
+  });
+}
 let btn = document.querySelector("#searchbtn");
 function loading() {
   let load = document.querySelector(".load");
@@ -36,7 +51,7 @@ function loading() {
         setTimeout(resolve, 3000);
       });
 
-      let phones = await getPhones();
+      phones = await getPhones();
 
       searchData(phones);
     } catch (error) {
@@ -49,34 +64,36 @@ function loading() {
   });
 }
 function searchData(data) {
-  let input = document.querySelector("input").value.toLowerCase().trim();
+  let input = document.querySelector("input#search").value.toLowerCase().trim();
   let notFound = document.querySelector(".notfound");
   let send = [];
   if (input !== "") {
     data.forEach(function (elem) {
       if (
         elem.brand.toLowerCase().trim().includes(input) ||
-        elem.model.toLowerCase().trim().includes(input)
+        elem.model.toLowerCase().trim().includes(input) ||
+        String(elem.releaseYear).includes(input)
       ) {
         send.push(elem);
       }
     });
     if (send.length > 0) {
-      readData(send);
+      filter(send);
     } else {
       notFound.style.display = "flex";
     }
   } else {
-    alert("enter a value");
+    filter(data);
   }
 }
 
 function enter() {
-  let search = document.querySelector("input");
+  let search = document.querySelector("input#search");
   search.addEventListener("keydown", (e) => {
-    if (e.key == "Enter") {
+    if (e.key === "Enter") {
       btn.click();
     }
   });
 }
-export { resize, loading, enter, showPannel };
+
+export { resize, loading, enter, showPannel ,showsort};

@@ -5615,10 +5615,10 @@
       "dataAccuracy": "verified"
     },
     {
-      "id": "apple-iphone-se-2022-6gb-128gb",
+      "id": "apple-iphone-se-6gb-128gb",
       "brand": "Apple",
       "subBrand": "Apple",
-      "model": "iPhone SE 2022",
+      "model": "iPhone SE",
       "releaseYear": 2022,
       "releaseDate": "2022-07-11",
       "series": "iPhone SE",
@@ -5648,10 +5648,10 @@
       "dataAccuracy": "verified"
     },
     {
-      "id": "apple-iphone-se-2022-8gb-256gb",
+      "id": "apple-iphone-se-8gb-256gb",
       "brand": "Apple",
       "subBrand": "Apple",
-      "model": "iPhone SE 2022",
+      "model": "iPhone SE",
       "releaseYear": 2022,
       "releaseDate": "2022-07-11",
       "series": "iPhone SE",

@@ -147,10 +147,40 @@
     <footer class="mb-2">
       <div class="filler"></div>
       <div
-        class="col-11 mx-auto d-flex align-items-center justify-content-between mb-5 mt-3 glass shadow-none rounded-5"
+        class="col-11 mx-auto d-flex align-items-center justify-content-between mb-5 mt-3 glass shadow-none rounded-5 position-relative z-3"
       >
         <div class="txt fw-medium px-2">Smartphones</div>
-        <div class="filter d-flex align-items-center gap-1 position-relative">
+        <div class="filter d-flex align-items-center gap-4 position-relative">
+          <div
+            class="sortclick d-flex align-items-center gap-3 rounded-4 btn btn-outline-primary"
+          >
+            <p class="fw-bold">sort</p>
+          </div> 
+
+           <div class="sort none glass d-flex align-items-start flex-column mt-2 fw-bold gap-2">
+              <div class="pricesort d-flex align-items-start flex-column gap-2">
+                <label for="high">
+                  Price: High to Low
+                  <input type="radio" name="sort" id="high" />
+                </label>
+                <label for="low">
+                  Price: Low to High
+                  <input type="radio" name="sort" id="low" />
+                </label>
+              </div>
+              <div class="yearsort d-flex align-items-start flex-column gap-2">
+                <label for="new">
+                  Newest
+                  <input type="radio" name="sort" id="new" />
+                </label>
+                <label for="old">
+                  Oldest
+                  <input type="radio" name="sort" id="old" />
+                </label>
+              </div>
+            </div>
+
+
           <div
             class="click d-flex align-items-center gap-1 rounded-4 btn btn-outline-primary"
           >
@@ -206,13 +236,25 @@
               <div class="collapse" id="comOptions">
                 <div class="filter-options">
                   <label for="samco" class="d-flex align-items-center gap-1"
-                    >samsung <input type="checkbox" name="samco" id="samco"
+                    >samsung<input
+                      type="checkbox"
+                      name="samco"
+                      id="samco"
+                      title="samsung"
                   /></label>
                   <label for="appco" class="d-flex align-items-center gap-1"
-                    >apple <input type="checkbox" name="appco" id="appco"
+                    >apple<input
+                      type="checkbox"
+                      name="appco"
+                      id="appco"
+                      title="apple"
                   /></label>
                   <label for="xiaco" class="d-flex align-items-center gap-1"
-                    >xiaomi <input type="checkbox" name="xiaco" id="xiaco"
+                    >xiaomi<input
+                      type="checkbox"
+                      name="xiaco"
+                      id="xiaco"
+                      title="xiaomi"
                   /></label>
                 </div>
               </div>
@@ -232,22 +274,16 @@
               <div class="collapse" id="ramOptions">
                 <div class="filter-options">
                   <label for="four"
-                    >4 GB
-                    <input type="checkbox" name="four" id="four" /> </label
+                    >4 GB <input type="checkbox" name="4" id="four" /> </label
                   ><label for="six"
-                    >6 GB <input type="checkbox" name="six" id="six" /></label
+                    >6 GB <input type="checkbox" name="6" id="six" /></label
                   ><label for="eight"
-                    >8 GB
-                    <input type="checkbox" name="eight" id="eight" /> </label
+                    >8 GB <input type="checkbox" name="8" id="eight" /> </label
                   ><label for="twelve"
                     >12 GB
-                    <input type="checkbox" name="twelve" id="twelve" /></label
+                    <input type="checkbox" name="12" id="twelve" /></label
                   ><label for="sixteen"
-                    >16 GB <input type="checkbox" name="sixteen" id="sixteen" />
-                  </label>
-                  <label for="twentyfour"
-                    >24 GB
-                    <input type="checkbox" name="twentyfour" id="twentyfour" />
+                    >16 GB <input type="checkbox" name="16" id="sixteen" />
                   </label>
                 </div>
               </div>
@@ -269,14 +305,14 @@
                   <label for="sixtyfour" class="d-flex align-items-center gap-1"
                     >64 GB<input
                       type="checkbox"
-                      name="sixtyfour"
+                      name="64"
                       id="sixtyfour" /></label
                   ><label
                     for="onetwoeight"
                     class="d-flex align-items-center gap-1"
                     >128 GB<input
                       type="checkbox"
-                      name="onetwoeight"
+                      name="128"
                       id="onetwoeight" /></label
                   ><label
                     for="twofivesix"
@@ -284,17 +320,12 @@
                   >
                     256 GB<input
                       type="checkbox"
-                      name="twofivesix"
+                      name="256"
                       id="twofivesix" /></label
                   ><label
                     for="fiveonetwo"
                     class="d-flex align-items-center gap-1"
-                    >512 GB<input
-                      type="checkbox"
-                      name="fiveonetwo"
-                      id="fiveonetwo" /></label
-                  ><label for="one" class="d-flex align-items-center gap-1">
-                    1 T<input type="checkbox" name="one" id="one"
+                    >512 GB<input type="checkbox" name="512" id="fiveonetwo"
                   /></label>
                 </div>
               </div>
@@ -305,7 +336,7 @@
       <div
         class="results col-11 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"
       >
-        <!-- fnded items -->
+        <!-- founded items -->
         <div
           class="founded col-12 mx-auto d-flex align-items-center justify-content-center gap-3 flex-wrap"
         ></div>
@@ -313,16 +344,20 @@
         <div
           class="notfound glass col-11 mx-auto align-items-center justify-content-center flex-column gap-5 mt-3"
         >
-          <span class="not fas fa-search"></span>
-          <h2 class="m-0 fs-2">no results found</h2>
-          <p class="fs-4">please try again with a different product</p>
+          <span class="not fas fa-search text-primary"></span>
+          <h2 class="m-0 fs-2 text-primary">no results found</h2>
+          <p class="fs-4 text-primary">
+            please try again with a different name
+          </p>
         </div>
         <!-- loading -->
         <div
           class="load glass col-10 mx-auto align-items-center justify-content-center flex-column gap-3"
         >
-          <span class="fa-spin-pulse fa-solid fa-spinner col-7 loading"></span>
-          <p class="fs-5">Loading phones...</p>
+          <span
+            class="fa-spin-pulse fa-solid fa-spinner col-7 loading text-primary"
+          ></span>
+          <p class="fs-5 fw-bold text-primary">Loading phones...</p>
         </div>
       </div>
     </footer>

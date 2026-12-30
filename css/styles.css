@@ -258,44 +258,62 @@ p {
 }
 .notfound {
   display: none;
+  position: relative;
+  z-index: 0;
 }
 .pannel {
   position: absolute;
   top: 100%;
-  left: -100%;
+  right: 0;
 
- transform: scale(1);
-  z-index: 2;
+  padding: 18px;
+  gap: 16px;
+
+  background: rgba(20, 40, 75, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transform: scale(1);
+  z-index: 20;
   height: fit-content;
   transition: all linear 0.5s;
   * {
-    color: black;
+    color: #cbd5e1;
+    font-size: clamp(8px, 3vw, 14px);
   }
 }
 .pannel:hover {
-  background-color: rgba(239, 239, 239, 0.799);
   backdrop-filter: blur(8px);
 }
 .price label:has(input:focus) {
-  color: var(--primary-color);
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 5px;
+  border-radius: 8px;
 }
 .price input {
   background: none;
   border: none;
-  border-bottom: 2px solid var(--apple-primary);
+  border-bottom: 2px solid white;
   outline: none;
+  min-width: 150px;
+  padding: 5px;
 }
 label:has(input:checked) {
-  color: var(--primary-color) !important;
+  color: white;
 }
 .pannel input[type="checkbox"] {
-  -webkit-appearance: none;
+  appearance: none;
   width: 12.8px;
   height: 12.8px;
   background-color: white;
   border: 0.8px solid #ccc;
   border-radius: 50%;
-
+  user-select: none;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -311,8 +329,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 /* Firefox */
-input[type="number"] {
-  -moz-appearance: textfield;
+input[type="number"]::placeholder {
+  color: rgba(255, 255, 255, 0.674);
 }
 /* Checkbox Base */
 .filter input[type="checkbox"] {
@@ -381,7 +399,7 @@ input[type="number"] {
 
 /* Label Text */
 .filter label:has(input[type="checkbox"]:checked) {
-  color: var(--primary);
+  color: white;
   transition: color 0.3s ease;
 }
 
@@ -423,7 +441,91 @@ input[type="number"] {
 }
 .none {
   display: none !important;
- transform: scale(0);
+  transform: scale(0);
   height: 0 !important;
   transition: all linear 0.5s;
 }
+div.click {
+  span {
+    font-size: clamp(10px, 3vw, 16px);
+  }
+}
+div.sortclick {
+  p {
+    font-size: clamp(10px, 3vw, 16px);
+  }
+}
+.sort {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: scale(1);
+  z-index: 20;
+  height: fit-content;
+  transition: all linear 0.5s;
+}
+.sort {
+  padding: 6px;
+  gap: 16px;
+  background: rgba(20, 40, 75, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  * {
+    font-size: clamp(8px, 3vw, 14px);
+    white-space: nowrap;
+  }
+}
+
+.sort label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px;
+  border-radius: 8px;
+
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort label:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* چک‌باکس سفارشی */
+.sort input[type="radio"] {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+
+  border: 2px solid #64748b;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* انتخاب‌شده */
+.sort input[type="radio"]:checked {
+  background: #2563eb;
+  border-color: #3b82f6;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+
+.sort input[type="radio"]:checked::after {
+  content: "✓";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* متن گزینه انتخاب‌شده */

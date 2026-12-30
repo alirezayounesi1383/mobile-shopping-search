@@ -16,7 +16,8 @@ function readData(phones) {
           <div
             class="info col-8 d-flex align-items-start justify-content-center flex-column gap-2"
           >
-            <p class="name fw-medium fs-5">${elem.brand} ${elem.model}</p>
+          <span class=" rounded-3 p-1 text-bg-primary">${elem.brand}</span>
+            <p class="name fw-medium fs-5"> ${elem.model}</p>
             <div
               class="items col-12 d-flex align-items-center justify-content-center gap-1"
             >
